@@ -18,6 +18,8 @@
     "watch": "nodemon index.js"
   },
   "dependencies": {
+    "kerberos": "1.1.4",
+    "parse-dashboard": "^3.2.1",
     "express": "4.18.1",
     "parse": "3.4.2",
     "parse-server": "5.2.1"
