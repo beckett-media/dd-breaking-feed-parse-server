@@ -10,10 +10,11 @@
   "main": "index.js",
   "scripts": {
     "coverage": "nyc jasmine",
+    "start": "cross-env NODE_ENV=production node index.js",
+    "dev": "cross-env NODE_ENV=development nodemon index.js",
     "lint": "eslint --cache ./cloud && eslint --cache index.js && eslint --cache ./spec",
     "lint-fix": "eslint --cache --fix ./cloud && eslint --cache --fix index.js && eslint --cache --fix ./spec",
     "prettier": "prettier --write '{cloud,spec}/{**/*,*}.js' 'index.js'",
-    "start": "node index.js",
     "test": "mongodb-runner start && jasmine",
     "watch": "nodemon index.js"
   },
@@ -22,7 +23,9 @@
     "parse-dashboard": "^3.2.1",
     "express": "4.18.1",
     "parse": "3.4.2",
-    "parse-server": "5.2.1"
+    "parse-server": "5.2.1",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.0.3"
   },
   "devDependencies": {
     "@babel/eslint-parser": "7.17.0",
@@ -30,6 +33,12 @@
     "jasmine": "4.1.0",
     "mongodb-runner": "4.9.0",
     "nodemon": "2.0.16",
+    "babel-eslint": "10.1.0",
+    "babel-watch": "7.4.0",
+    "eslint-config-standard": "16.0.2",
+    "eslint-plugin-import": "2.22.1",
+    "eslint-plugin-node": "11.1.0",
+    "eslint-plugin-promise": "4.2.1",
     "nyc": "15.1.0",
     "prettier": "2.6.2"
   },

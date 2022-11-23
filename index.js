@@ -2,11 +2,15 @@
 // compatible API routes.
 
 const express = require('express');
+const dotenv = require("dotenv");
 const ParseServer = require('parse-server').ParseServer;
 const path = require('path');
 const args = process.argv || [];
 const test = args.some(arg => arg.includes('jasmine'));
 const ParseDashboard = require('parse-dashboard');
+
+console.log(path.join(__dirname, `/.env.${process.env.NODE_ENV}`));
+dotenv.config({ path: path.join(__dirname, `/.env.${process.env.NODE_ENV}`) });
 
 const databaseUri = process.env.DATABASE_URI || process.env.MONGODB_URI;
 
@@ -14,12 +18,12 @@ if (!databaseUri) {
   console.log('DATABASE_URI not specified, falling back to localhost.');
 }
 const config = {
-  databaseURI: databaseUri || 'mongodb+srv://breakingadmin:CUU5Ds9mog1u2D0S@due-dilly-breaking-prod.wytqf.mongodb.net/main?retryWrites=true&w=majority',
+  databaseURI: databaseUri,
   cloud: process.env.CLOUD_CODE_MAIN || __dirname + '/cloud/main.js',
-  appId: process.env.APP_ID || 'OdXpLV1BM0DHZhcGgNfISEy1',
-  masterKey: process.env.MASTER_KEY || 'bfZtXxGqE6S2lsn6EGYRoFXI', //Add your master key here. Keep it secret!
-  serverURL:  'https://breaking.duedilly.co/app', // Don't forget to change to https if needed
-  publicServerURL: 'https://breaking.duedilly.co/app',
+  appId: process.env.APP_ID,
+  masterKey: process.env.MASTER_KEY, //Add your master key here. Keep it secret!
+  serverURL:  process.env.SERVER_URL, // Don't forget to change to https if needed
+  publicServerURL: process.env.PUBLIC_SERVER_URL,
   liveQuery: {
     classNames: ['Auction', 'LiveBreak', 'SaleItem', 'ChatMessage'] // List of classes to support for query subscriptions
   }
@@ -34,16 +38,16 @@ const options = {};
 const dashboard = new ParseDashboard({
   // Parse Dashboard settings
   "apps": [{
-    "serverURL": "https://breaking.duedilly.co/app",
+    "serverURL": process.env.SERVER_URL,
     "appId": "OdXpLV1BM0DHZhcGgNfISEy1",
     "masterKey": "bfZtXxGqE6S2lsn6EGYRoFXI",
-    "appName": "Due Dilly Production"
+    "appName": process.env.APP_NAME
   }],
   "allowInsecureHTTP": false,
   "users": [
     {
-      "user":"dexter",
-      "pass":"12345678"
+      "user": process.env.DASHBOARD_USER_NAME,
+      "pass": process.env.DASHBOARD_USER_PASS
     }
   ]
 }, options);
