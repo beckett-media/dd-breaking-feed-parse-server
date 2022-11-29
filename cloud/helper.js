@@ -24,6 +24,15 @@ async function reCalculateItemQuantity(liveBreakId) {
   );
 }
 
+async function validateQuantity(liveBreakId, quantity) {
+  let queryLiveBreak = new Parse.Query('LiveBreak');
+  let liveBreak = await queryLiveBreak.get(liveBreakId);
+  let addedItems = liveBreak.get('addedItems') || 0;
+  let slotsAvailable = liveBreak.get('slotsAvailable');
+  if (addedItems + quantity > slotsAvailable) throw 'Available slots are less than this quantity';
+}
+
 module.exports = {
   reCalculateItemQuantity,
+  validateQuantity,
 };
