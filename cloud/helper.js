@@ -24,12 +24,17 @@ async function reCalculateItemQuantity(liveBreakId) {
   );
 }
 
-async function validateQuantity(liveBreakId, quantity) {
+async function validateQuantity(liveBreakId, quantity, updateFlag, oldQuantity) {
   let queryLiveBreak = new Parse.Query('LiveBreak');
   let liveBreak = await queryLiveBreak.get(liveBreakId);
   let addedItems = liveBreak.get('addedItems') || 0;
   let slotsAvailable = liveBreak.get('slotsAvailable');
-  if (addedItems + quantity > slotsAvailable) throw 'Available slots are less than this quantity';
+  if (!updateFlag) {
+    if (addedItems + quantity > slotsAvailable) throw 'Available slots are less than this quantity';
+  } else {
+    addedItems -= oldQuantity;
+    if (addedItems + quantity > slotsAvailable) throw 'Available slots are less than this quantity';
+  }
 }
 
 module.exports = {
