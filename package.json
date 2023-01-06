@@ -20,11 +20,10 @@
     "watch": "nodemon index.js"
   },
   "dependencies": {
-    "kerberos": "1.1.4",
-    "parse-dashboard": "^3.2.1",
     "express": "4.18.1",
     "parse": "3.4.2",
     "parse-server": "5.2.1",
+    "parse-dashboard": "^3.2.1",
     "cross-env": "^7.0.3",
     "dotenv": "^16.0.3"
   },
@@ -34,12 +33,6 @@
     "jasmine": "4.1.0",
     "mongodb-runner": "4.9.0",
     "nodemon": "2.0.16",
-    "babel-eslint": "10.1.0",
-    "babel-watch": "7.4.0",
-    "eslint-config-standard": "16.0.2",
-    "eslint-plugin-import": "2.22.1",
-    "eslint-plugin-node": "11.1.0",
-    "eslint-plugin-promise": "4.2.1",
     "nyc": "15.1.0",
     "prettier": "2.6.2"
   },
