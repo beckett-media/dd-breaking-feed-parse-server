@@ -2,7 +2,7 @@
 // compatible API routes.
 
 const express = require('express');
-const dotenv = require("dotenv");
+const dotenv = require('dotenv');
 const ParseServer = require('parse-server').ParseServer;
 const path = require('path');
 const args = process.argv || [];
@@ -22,11 +22,11 @@ const config = {
   cloud: process.env.CLOUD_CODE_MAIN || __dirname + '/cloud/main.js',
   appId: process.env.APP_ID,
   masterKey: process.env.MASTER_KEY, //Add your master key here. Keep it secret!
-  serverURL:  process.env.SERVER_URL, // Don't forget to change to https if needed
+  serverURL: process.env.SERVER_URL, // Don't forget to change to https if needed
   publicServerURL: process.env.PUBLIC_SERVER_URL,
   liveQuery: {
-    classNames: ['Auction', 'LiveBreak', 'SaleItem', 'ChatMessage'] // List of classes to support for query subscriptions
-  }
+    classNames: ['Auction', 'LiveBreak', 'SaleItem', 'ChatMessage'], // List of classes to support for query subscriptions
+  },
 };
 // Client-keys like the javascript key or the .NET key are not necessary with parse-server
 // If you wish you require them, you can set them as options in the initialization above:
@@ -35,23 +35,27 @@ const config = {
 const app = express();
 //const options = { allowInsecureHTTP: true};
 const options = {};
-const dashboard = new ParseDashboard({
-  // Parse Dashboard settings
-  "apps": [{
-    "serverURL": process.env.SERVER_URL,
-    "appId": "OdXpLV1BM0DHZhcGgNfISEy1",
-    "masterKey": "bfZtXxGqE6S2lsn6EGYRoFXI",
-    "appName": process.env.APP_NAME
-  }],
-  "allowInsecureHTTP": false,
-  "users": [
-    {
-      "user": process.env.DASHBOARD_USER_NAME,
-      "pass": process.env.DASHBOARD_USER_PASS
-    }
-  ]
-}, options);
-
+const dashboard = new ParseDashboard(
+  {
+    // Parse Dashboard settings
+    apps: [
+      {
+        serverURL: process.env.SERVER_URL,
+        appId: 'OdXpLV1BM0DHZhcGgNfISEy1',
+        masterKey: 'bfZtXxGqE6S2lsn6EGYRoFXI',
+        appName: process.env.APP_NAME,
+      },
+    ],
+    allowInsecureHTTP: false,
+    users: [
+      {
+        user: process.env.DASHBOARD_USER_NAME,
+        pass: process.env.DASHBOARD_USER_PASS,
+      },
+    ],
+  },
+  options
+);
 
 // Serve static assets from the /public folder
 app.use('/public', express.static(path.join(__dirname, '/public')));
