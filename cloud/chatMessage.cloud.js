@@ -25,3 +25,9 @@ Parse.Cloud.beforeSave('ChatMessage', async request => {
   liveBreak.id = request.object.get('liveBreak');
   request.object.set('liveBreak', liveBreak);
 });
+
+Parse.Cloud.beforeFind('ChatMessage', async request => {
+  if (!request.master) {
+    request.query.limit(25);
+  }
+});

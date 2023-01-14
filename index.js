@@ -41,8 +41,8 @@ const dashboard = new ParseDashboard(
     apps: [
       {
         serverURL: process.env.SERVER_URL,
-        appId: 'OdXpLV1BM0DHZhcGgNfISEy1',
-        masterKey: 'bfZtXxGqE6S2lsn6EGYRoFXI',
+        appId: process.env.APP_ID,
+        masterKey: process.env.MASTER_KEY,
         appName: process.env.APP_NAME,
       },
     ],

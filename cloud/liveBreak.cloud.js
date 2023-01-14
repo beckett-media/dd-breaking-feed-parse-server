@@ -1,3 +1,9 @@
+Parse.Cloud.beforeFind('LiveBreak', async request => {
+  if (!request.master) {
+    request.query.limit(25);
+  }
+});
+
 Parse.Cloud.beforeDelete('LiveBreak', async function (request) {
   let saleItemQuery = new Parse.Query('SaleItem');
   saleItemQuery.equalTo('liveBreak', request.object);
