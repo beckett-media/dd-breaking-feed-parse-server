@@ -4,7 +4,7 @@ Parse.Cloud.beforeSave('ChatMessage', async request => {
   const schema = Joi.object({
     username: Joi.string().required(),
     liveBreak: Joi.string().required(),
-    userProfilePic: Joi.string()
+    profilePicture: Joi.string()
       .regex(/^[A-Za-z0-9\-\._~:\/\?#\[\]@!$&'\(\)\*\+,;\=\.]+(\.png)$/)
       .message('Invalid image URL. Remember that we are only accepting PNG images.')
       .required(),
