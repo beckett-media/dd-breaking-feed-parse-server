@@ -3,6 +3,7 @@ const Joi = require('joi');
 Parse.Cloud.beforeSave('ChatMessage', async request => {
   const schema = Joi.object({
     username: Joi.string().required(),
+    userId: Joi.string().required(),
     liveBreak: Joi.string().required(),
     profilePicture: Joi.string()
       .regex(/^[A-Za-z0-9\-\._~:\/\?#\[\]@!$&'\(\)\*\+,;\=\.]+(\.png)$/)
