@@ -6,7 +6,7 @@ Parse.Cloud.beforeSave('ChatMessage', async request => {
     auth(request);
 
     const schema = Joi.object({
-      liveBreak: Joi.string().required(),
+      liveBreakId: Joi.string().required(),
       messageType: Joi.string().valid('join', 'left', 'simple-message').required(),
       message: Joi.when('messageType', {
         is: Joi.string().valid('join', 'left'),
@@ -26,7 +26,7 @@ Parse.Cloud.beforeSave('ChatMessage', async request => {
     const [user] = await Promise.all([
       userQuery.get(request.user._id, { useMasterKey: true }),
       liveBreakQuery
-        .get(request.object.get('liveBreak'), {
+        .get(request.object.get('liveBreakId'), {
           useMasterKey: true,
         })
         .catch(() => {
@@ -37,7 +37,7 @@ Parse.Cloud.beforeSave('ChatMessage', async request => {
     request.object.set('liveBreak', {
       __type: 'Pointer',
       className: 'LiveBreak',
-      objectId: request.object.get('liveBreak'),
+      objectId: request.object.get('liveBreakId'),
     });
     request.object.set('userId', request.user._id);
     request.object.set('profilePicture', user.get('profilePicture'));
