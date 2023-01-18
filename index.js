@@ -2,6 +2,7 @@
 // compatible API routes.
 
 const express = require('express');
+const cors = require('cors');
 const dotenv = require('dotenv');
 const ParseServer = require('parse-server').ParseServer;
 const path = require('path');
@@ -33,6 +34,24 @@ const config = {
 // javascriptKey, restAPIKey, dotNetKey, clientKey
 
 const app = express();
+app.use(
+  cors({
+    origin: '*',
+    allowedHeaders: ['Authorization', 'Content-Type', 'x-auth-token', 'x-app-token'],
+  })
+);
+
+// Enable CORS
+app.use(function (req, res, next) {
+  res.header('Access-Control-Allow-Origin', '*');
+  res.header(
+    'Access-Control-Allow-Headers',
+    'Origin, X-Requested-With, Content-Type, Accept, Authorization',
+    'authorization'
+  );
+  next();
+});
+
 //const options = { allowInsecureHTTP: true};
 const options = {};
 const dashboard = new ParseDashboard(
