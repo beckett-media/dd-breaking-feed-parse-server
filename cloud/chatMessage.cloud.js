@@ -1,7 +1,8 @@
 const Joi = require('joi');
 const auth = require('../middlewares/auth');
+const className = 'ChatMessage';
 
-Parse.Cloud.beforeSave('ChatMessage', async request => {
+Parse.Cloud.beforeSave(className, async request => {
   if (!request.master) {
     auth(request);
 
@@ -45,8 +46,6 @@ Parse.Cloud.beforeSave('ChatMessage', async request => {
   }
 });
 
-Parse.Cloud.beforeFind('ChatMessage', async request => {
-  if (!request.master) {
-    request.query.limit(25);
-  }
+Parse.Cloud.beforeFind(className, async request => {
+  request.query.limit(25);
 });

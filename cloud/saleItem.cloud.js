@@ -1,7 +1,7 @@
-Parse.Cloud.beforeFind('SaleItem', async request => {
-  if (!request.master) {
-    request.query.limit(25);
-  }
+const className = 'SaleItem';
+
+Parse.Cloud.beforeFind(className, async request => {
+  request.query.limit(25);
 });
 
 // const { reCalculateItemQuantity, validateQuantity } = require('./helper');
