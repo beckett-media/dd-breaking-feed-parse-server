@@ -135,7 +135,9 @@ Parse.Cloud.define('setPermissions', async () => {
       '*': true,
     },
     count: {},
-    create: {},
+    create: {
+      '*': true,
+    },
     update: {},
     delete: {},
     addField: {},
