@@ -140,7 +140,9 @@ Parse.Cloud.define('setPermissions', async () => {
     },
     update: {},
     delete: {},
-    addField: {},
+    addField: {
+      '*': true,
+    },
   });
   await schema.setPermissions('Team', {
     get: {
