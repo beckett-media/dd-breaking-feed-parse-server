@@ -34,12 +34,6 @@ Parse.Cloud.beforeSave(className, async request => {
           throw new Parse.Error(404, 'LiveBreak not found.');
         }),
     ]);
-
-    request.object.set('liveBreak', {
-      __type: 'Pointer',
-      className: 'LiveBreak',
-      objectId: request.object.get('liveBreakId'),
-    });
     request.object.set('userId', request.user._id);
     request.object.set('profilePicture', user.get('profilePicture'));
     request.object.set('username', user.get('username'));
