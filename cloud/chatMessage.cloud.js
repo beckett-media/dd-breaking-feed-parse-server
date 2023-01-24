@@ -47,5 +47,6 @@ Parse.Cloud.beforeSave(className, async request => {
 });
 
 Parse.Cloud.beforeFind(className, async request => {
-  request.query.limit(25);
+  //if no limit is set, set a default limit
+  if (!request.query.limit()) request.query.limit(25);
 });
