@@ -34,6 +34,15 @@ Parse.Cloud.beforeSave(className, async request => {
           throw new Parse.Error(404, 'LiveBreak not found.');
         }),
     ]);
+
+    if (!user.get('username')) {
+      throw new Parse.Error(400, 'Username is required for sending message.');
+    }
+
+    if (!user.get('profilePicture')) {
+      throw new Parse.Error(400, 'Profile picture is required for sending message.');
+    }
+
     request.object.set('userId', request.user._id);
     request.object.set('profilePicture', user.get('profilePicture'));
     request.object.set('username', user.get('username'));
