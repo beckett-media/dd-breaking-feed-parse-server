@@ -1,7 +1,9 @@
 const className = 'LiveBreak';
 
 Parse.Cloud.beforeFind(className, async request => {
-  request.query.limit(25);
+  if (!request.query.toJSON().limit || request.query.toJSON().limit > 25) {
+    request.query.limit(25);
+  }
 });
 
 // Parse.Cloud.beforeDelete('LiveBreak', async function (request) {
